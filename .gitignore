@@ -25,3 +25,8 @@ Gemfile.lock
 
 ## Test Account details
 spec/account.yml
+
+## Bundler
+.bundle/
+vendor/bundle/
+vendor/cache/

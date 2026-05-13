@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Local precommit gate. Mirrors the PR-only CI workflow in
+# .github/workflows/pr-checks.yml so failures are caught before pushing.
+#
+# Usage: bin/precommit
+#
+# Exit codes:
+#   0   all checks passed
+#   1   one or more checks failed
+#
+# Note: rspec is currently red on master (5 pre-existing failures).
+# This script will surface them honestly rather than skip them.
+
+set -u
+
+cd "$(dirname "$0")/.."
+
+fail=0
+
+echo "==> RuboCop"
+if ! bundle exec rubocop; then
+  fail=1
+fi
+
+echo
+echo "==> RSpec"
+if ! bundle exec rspec; then
+  fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo
+  echo "precommit: one or more checks failed" >&2
+  exit 1
+fi
+
+echo
+echo "precommit: all checks passed"
