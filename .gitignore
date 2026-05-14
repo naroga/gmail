@@ -25,3 +25,6 @@ Gemfile.lock
 
 ## Test Account details
 spec/account.yml
+
+## Claude local story tracking (per-developer, never committed)
+.claude/stories/
